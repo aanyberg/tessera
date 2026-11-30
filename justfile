@@ -132,7 +132,7 @@ terminfo-ssh host:
     {{terminfo}} --ssh {{host}}
 
 # Release: archive the app (Release, universal, ad-hoc signed); version = CFBundleShortVersionString (numeric), build = CFBundleVersion
-archive version="0.2.1" build="1": xcodeproj
+archive version="0.3.0" build="1": xcodeproj
     test -d {{quote(xcframework)}} || { echo "missing {{xcframework}}: run 'just xcframework' first" >&2; exit 1 }
     features="$(cat {{quote(xcframework + "/features")}} 2>/dev/null || echo unknown)"; [ -z "$features" ] \
         || { echo "{{xcframework}} has a core built with features ($features; just app-test builds test-hooks): run 'just xcframework' first" >&2; exit 1 }
